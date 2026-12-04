@@ -45,7 +45,7 @@ def plot_decision_boundaries(out_path=None, ping_periodicity_k=PING_PERIODICITY_
 
         ax = axes[idx]
         ax.pcolormesh(B, L, winner_grid, cmap=CLASS_CMAP, shading="auto", vmin=-0.5, vmax=2.5)
-        ax.contour(B, L, winner_grid, levels=[0.5, 1.5], colors="black", linewidths=1.4)
+        ax.contour(B, L, winner_grid, levels=[0.5, 1.5], colors="black", linewidths=0.65)
         ax.set_xscale("log")
         ax.set_title(f"$DR = {dr}$ ($SF{DR_PARAMS[dr]['SF']}$)", fontsize=11, pad=4)
         ax.set_xlabel("Remaining bytes", fontsize=11)

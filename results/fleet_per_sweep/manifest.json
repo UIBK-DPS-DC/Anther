@@ -1,0 +1,91 @@
+{
+  "experiment": "fleet_per_sweep_v1",
+  "started_utc": "2026-11-30T13:57:32.993554+00:00",
+  "git_commit": "0af668d9c744745e2e991e16d5431a830e0baae6",
+  "git_status_before": " M figures/plots/compare_lambdas.pdf\n M figures/plots/comparison.pdf\n M figures/plots/datarate_utility_0_1.pdf\n M figures/plots/datarate_utility_0_65.pdf\n M figures/plots/plot_decision_boundary_gradient_all_dr.pdf\n?? experiments/\n?? figures/plots/fleet_scaling_comparison.pdf\n?? figures/plots/fleet_scaling_gateway_pressure.pdf\n?? figures/plots/per_sensitivity_comparison.pdf\n?? results/\n",
+  "config_sha256": "37c2cdae60e93e1142dfdeeea697ef01c8e27b7aa5b085d6995c896abaa8abbf",
+  "source_sha256": {
+    "scripts/anther_model.py": "66d8ac67eae6d260e9a2e5a9e52cb397ca3ceb52aaab2e33218a5aa678129c45",
+    "scripts/fast_lora_adapter.py": "fdeadcfc355d4fce7a9a25bff76562364afb8bbde3404f6a49f6abfc4824a767",
+    "scripts/solve_table4_constraints.py": "bf2c593870ca91a021a53c4fce9dde18c7a928fe592b8fbde2c18d0e471d4085",
+    "scripts/plot_style.py": "5ae0b3c85139f88fb25628eb6834fdb2679361112fb0d3ca63ae9dcb1459273c",
+    "scripts/plot_fig3_datarate_schedule.py": "956b6354765777b680c82a07546f16a4cf10874427b355df0547d26d8f90b2b9",
+    "experiments/fleet_per_sweep/__init__.py": "5c38f4fa1131dd3db2f33111f1539ac169df1b74feb679ad7af4e7ae06222e6e",
+    "experiments/fleet_per_sweep/model.py": "9336be41be0eb27eb43a936d0996ebd0ec4a38ce970c914bc81f857e14b82b99",
+    "experiments/fleet_per_sweep/plots.py": "92a8437dcb41bfb0fc91ea58b373e485e0abbed8ff708c1726409c91f0e38400",
+    "experiments/fleet_per_sweep/run.py": "96f41d3cdba0ffcba2937156867081a79fde2396f666b7bb4006d8480136f409",
+    "experiments/fleet_per_sweep/simulator.py": "d10a3559fb1185d602d16eb9934efe25a980c4bdd0ac6152f24aadc78043cdb5",
+    "experiments/fleet_per_sweep/test_experiment.py": "3b699bc7789fdf3e04c28c237966c53114d0b3e84808f9899f850fa8803f8e2d",
+    "experiments/fleet_per_sweep/verify.py": "dece5abf8d52e1ff76a44b264ea6b331a5a6ccc9443f26fab85b060a8d74a5fa"
+  },
+  "benchmark_payloads": [
+    {
+      "path": "evaluation/experiment1/lora/lora_update_rank_2_bits_8/ds_cnn/delta_3_to_4.lrq",
+      "bytes": 2940,
+      "sha256": "d1bfbeb7297ed63408e810419f72ac80302b4b1faf63be406f62cbcbc4dd76f9"
+    },
+    {
+      "path": "evaluation/experiment1/lora/lora_update_rank_4_bits_8/ds_cnn/delta_3_to_4.lrq",
+      "bytes": 4742,
+      "sha256": "a93cb7f3d7e3678c219c81f58dbac58e93464ff39ff4c7542acfd42301b311af"
+    },
+    {
+      "path": "evaluation/experiment1/lora/lora_update_rank_8_bits_8/ds_cnn/delta_3_to_4.lrq",
+      "bytes": 8346,
+      "sha256": "23e35ccc874780a64e2eda84cf6ec78100629e49e44bb5fd9dded1a6e070d6db"
+    },
+    {
+      "path": "evaluation/experiment1/quant/quant_out/ds_cnn/ds_cnn_version_3_65333_to_version_4_93333.bin",
+      "bytes": 17619,
+      "sha256": "474eb44b9a3c206a8f418df92ca2194e0af43d200fba3416856ee4566b4bbb5a"
+    },
+    {
+      "path": "evaluation/experiment1/full/full_out/ds_cnn/ds_cnn_version_4_93333.bin",
+      "bytes": 61838,
+      "sha256": "e69b8c64a8bfda9ae10936a9141e21933f7ec43e43869ae9f5a5ec640364abef"
+    }
+  ],
+  "python": "3.10.12 (main, Feb  9 2026, 11:22:17) [GCC 13.3.0]",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "versions": {
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "matplotlib": "3.10.9"
+  },
+  "command": [
+    "/home/juanaznar/git/Anther/experiments/fleet_per_sweep/run.py",
+    "--workers",
+    "4"
+  ],
+  "workers": 4,
+  "runs": 1800,
+  "planning_wall_s": 4.853732935000153,
+  "total_wall_s": 54.66043282800092,
+  "solver_plan_evaluations": 4116,
+  "latex": {
+    "passed": true,
+    "pdf_width_inches": {
+      "fleet_scaling_comparison.pdf": 7.16,
+      "fleet_scaling_gateway_pressure.pdf": 7.16,
+      "per_sensitivity_comparison.pdf": 3.5
+    },
+    "column_width_tex": "252.0pt",
+    "text_width_tex": "516.0pt",
+    "layout_warnings": [],
+    "compiled_pdf": "latex_smoke.pdf"
+  },
+  "existing_pdfs_unchanged": true,
+  "legacy_sources_unchanged": true,
+  "existing_pdf_sha256": {
+    "figures/plots/datarate_utility_0_1.pdf": "fa43aa4087af352171e98a6d9cef5c7a9d0fa8df799f15f6cf10e9805fe54aa2",
+    "figures/plots/scatter_plot.pdf": "a555a48a8faaa604492b5002f1bb2608e894fb6e477b66e28c954eb31656d565",
+    "figures/plots/estimation_vs_measurement.pdf": "662f6e38d599dcc4567cd5a408da8e878cad751f147025c94f7a83e23187ce93",
+    "figures/plots/comparison.pdf": "1aabb63c4a2ccc0c995f4910e76eabd8f14b9a73d620c4c9594d3605b6898129",
+    "figures/plots/datarate_step_plot.pdf": "7c7321f223522f5579737bcec4beb7a38717b89bd864c64571c3ead13e1a92a8",
+    "figures/plots/plot_comparison.pdf": "2ff1485edf5cbeaac4f44cf0d3800f47dd12f1bc6def197b8591adb2b8fc39f6",
+    "figures/plots/datarate_utility_0_65.pdf": "b277780d328d48187126985aee247a1194efe8d86ae050ffab9dffd1eca8b4ae",
+    "figures/plots/plot_decision_boundary_gradient_all_dr.pdf": "dc7eac4be61991525f8cf07ae710d685ed1605445cd743f44ee0baa10e62583a",
+    "figures/plots/compare_lambdas.pdf": "c534aeb1a6926fd7a75ba2cbe947354bbee0074ad18e430aec900440faf31423"
+  },
+  "determinism": "All fields except runtime, timestamps and invocation provenance are seeded/reproducible. Run/node CSV order is deterministic."
+}

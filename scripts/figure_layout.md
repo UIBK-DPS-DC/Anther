@@ -1,12 +1,13 @@
 # IEEE figure sizing
 
-All nine figure PDFs are exported at their intended print width, with **5.5-point
+All publication figure PDFs are exported at their intended print width, with **6-point
 labels, ticks, titles, legends, and annotations**:
 
 | Layout | PDF width | LaTeX placement |
 | --- | --- | --- |
-| One or two subplots | 3.5 in | `figure`, `width=\columnwidth` |
-| Four subplots | 7.16 in | `figure*`, `width=\textwidth` |
+| One subplot or 1×2 (including comparison and PER) | 3.5 in | `figure`, `width=\columnwidth` |
+| Fleet scaling, 2×2 (both gateway regimes) | 3.5 in | `figure`, `width=\columnwidth` |
+| Decision boundaries and estimation/measurement, 1×4 | 7.16 in | `figure*`, `width=\textwidth` |
 | Each Figure 9 trajectory | 1.6625 in | `subfigure` of `0.475\linewidth` inside one column |
 
 The exporter in `plot_style.py` wraps titles, fits legends below the axes, moves
@@ -14,6 +15,17 @@ boxed recording notes below the plots, and keeps the PDF width fixed. Shorter
 plot areas, narrow margins, and compact legend spacing minimize vertical space.
 A tight crop with a variable width would undo the
 font-size consistency when LaTeX scales the figures.
+
+One-row canvases are 1.4 in high (previously 1.55–1.65 in); fleet 2×2
+canvases are 2.65 in and trajectory canvases 1.18 in. Final PDF heights also
+include legends and recording/censoring notes. `save_figure` accepts explicit
+`layout="single"` / `"double"` and `height` overrides. Light 0.5-pt axes,
+0.4-pt grids and compact legend handles are shared across the figures.
+
+These are presentation-only revisions. Saved fleet datasets/statistics and the
+original experiment manifests have not been rewritten. The old manifest's
+source/PDF hashes intentionally describe the earlier presentation, so its strict
+integrity verifier is not a validation command for the revised figures.
 
 ```latex
 \begin{figure}[t]

@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "runs": 1800,
+  "nodes": 115800,
+  "delivered_nodes": 112011,
+  "audited_transmissions": 25701,
+  "legacy_sources_and_pdfs_unchanged": true,
+  "verifier_sha256": "dece5abf8d52e1ff76a44b264ea6b331a5a6ccc9443f26fab85b060a8d74a5fa",
+  "reproducibility": {
+    "passed": true,
+    "comparison_directory": "/tmp/opencode/fleet_per_reproduction",
+    "matching_rows": {
+      "raw_runs.csv": 1800,
+      "raw_nodes.csv": 115800
+    },
+    "matching_summary_groups": 180,
+    "audit_events_byte_identical": true,
+    "excluded_fields": {
+      "raw_runs.csv": [
+        "run_wall_s",
+        "solver_lookup_runtime_s"
+      ],
+      "raw_nodes.csv": [
+        "solver_reference_runtime_s"
+      ]
+    }
+  }
+}

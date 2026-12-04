@@ -16,7 +16,7 @@ from matplotlib.transforms import Bbox
 # differently for each figure by \includegraphics.
 IEEE_COLUMN_WIDTH = float(os.environ.get("ANTHER_COLUMN_WIDTH_IN", "3.5"))
 IEEE_TEXT_WIDTH = float(os.environ.get("ANTHER_TEXT_WIDTH_IN", "7.16"))
-FONT_SIZE = 5.5
+FONT_SIZE = 6.0
 LEGEND_GAP_PT = 3
 
 matplotlib.rcParams.update({
@@ -35,6 +35,10 @@ matplotlib.rcParams.update({
     "legend.handlelength": 1.4,
     "legend.handleheight": 0.55,
     "legend.borderpad": 0,
+    "axes.linewidth": 0.5,
+    "grid.linewidth": 0.4,
+    "xtick.major.width": 0.5,
+    "ytick.major.width": 0.5,
     "pdf.fonttype": 42,
     "ps.fonttype": 42,
 })
@@ -90,20 +94,26 @@ def _style_legend_markers(legend):
             handle.set_linewidths(handle.get_linewidths().clip(max=0.5))
 
 
-def save_figure(fig, out_path, *, column_fraction=1.0):
-    """Export exact IEEE widths with 5.5-pt type and compact, wide plot areas.
+def save_figure(fig, out_path, *, column_fraction=1.0, layout=None, height=None):
+    """Export exact IEEE widths with 6-pt type and compact plot areas.
 
-    One/two-panel figures occupy one column; four-panel figures occupy two.
+    One/two-column grids occupy one print column; 1x4 grids occupy two.
+    layout='single'/'double' overrides that default; height is in inches.
     column_fraction=0.475 exports each of Figure 9's side-by-side subfigures
-    at its actual final size, retaining the same 5.5-pt print typography.
+    at its actual final size, retaining the same print typography.
     A fixed-width export box is essential: bbox_inches='tight' would change the
     PDF width, and LaTeX would subsequently scale its fonts by a different ratio.
     """
     columns = max(ax.get_subplotspec().get_gridspec().ncols for ax in fig.axes)
+    rows = max(ax.get_subplotspec().get_gridspec().nrows for ax in fig.axes)
+    if layout not in (None, "single", "double"):
+        raise ValueError("Layout must be single or double")
     if not 0 < column_fraction <= 1:
         raise ValueError("Column fraction must be in (0, 1]")
-    width = (IEEE_TEXT_WIDTH if columns == 4 else IEEE_COLUMN_WIDTH) * column_fraction
-    height = 1.25 if column_fraction < 1 else {1: 1.6, 2: 1.55, 4: 1.65}.get(columns, 1.6)
+    wide = layout == "double" or (layout is None and columns == 4)
+    width = (IEEE_TEXT_WIDTH if wide else IEEE_COLUMN_WIDTH) * column_fraction
+    if height is None:
+        height = 1.18 if column_fraction < 1 else (2.65 if rows == 2 else 1.4)
     fig.set_size_inches(width, height, forward=True)
     for text in fig.findobj(Text):
         text.set_fontsize(FONT_SIZE)

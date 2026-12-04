@@ -1,0 +1,72 @@
+{
+  "experiment": "fleet_per_sweep_v1",
+  "seed": 20261130,
+  "trials": 10,
+  "fleet_sizes": [
+    1,
+    10,
+    25,
+    50,
+    100,
+    200
+  ],
+  "pers": [
+    0.0,
+    0.02,
+    0.05,
+    0.1,
+    0.2
+  ],
+  "policies": [
+    "static_a",
+    "static_c",
+    "anther_abc"
+  ],
+  "regimes": [
+    {
+      "name": "nominal",
+      "gateway_duty_cycle": 0.1
+    },
+    {
+      "name": "gateway_pressure",
+      "gateway_duty_cycle": 0.05
+    }
+  ],
+  "payload_bytes": 10240,
+  "deadline_rule": "sqrt_fleet",
+  "deadline_base_s": 8000.0,
+  "energy_budget_j": 4000.0,
+  "horizon_s": 2592000.0,
+  "max_attempts_per_fragment": 12,
+  "uplink_duty_cycle": 0.01,
+  "uplink_interval_s": 60.0,
+  "uplink_app_bytes": 15,
+  "lorawan_overhead_bytes": 13,
+  "fragment_header_bytes": 2,
+  "control_app_bytes": 8,
+  "minimum_stream_interval_s": 5.0,
+  "rx1_delay_s": 1.0,
+  "rx_window_s": 0.05,
+  "tx_overhead_s": 0.05,
+  "rx_overhead_s": 0.05,
+  "ping_periodicity_k": 3,
+  "beacon_period_s": 128.0,
+  "beacon_receive_s": 0.032,
+  "ping_receive_s": 0.03,
+  "beacon_phy_bytes": 17,
+  "beacon_sf": 9,
+  "power_w": {
+    "P_tx": 0.7,
+    "P_rx": 0.4,
+    "P_idle": 0.22,
+    "P_sleep": 0.004
+  },
+  "area_radius_m": 1500.0,
+  "tx_power_dbm": 14.0,
+  "shadow_sigma_db": 6.0,
+  "minimum_dwell_s": 120.0,
+  "utility_hysteresis": 0.05,
+  "solver_grid_points": 17,
+  "solver_tolerance": 0.001,
+  "per_plot_fleet_size": 25
+}

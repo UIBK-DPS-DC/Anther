@@ -1,0 +1,20 @@
+\documentclass[journal]{IEEEtran}
+\usepackage{graphicx}
+\begin{document}
+\title{Fleet/PER figure integration check}\author{Anther experiment}\maketitle
+\typeout{FLEET_COLUMN_WIDTH=\the\columnwidth}
+\typeout{FLEET_TEXT_WIDTH=\the\textwidth}
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{/home/juanaznar/git/Anther/figures/plots/per_sensitivity_comparison.pdf}
+\caption{PER sensitivity at N=25. Shaded bands are 95\% Student-t confidence intervals across independent trials.}
+\end{figure}
+\begin{figure*}[t]\centering
+\includegraphics[width=\textwidth]{/home/juanaznar/git/Anther/figures/plots/fleet_scaling_comparison.pdf}
+\caption{Fleet scaling at PER=0.10: latency, energy, joint feasibility and gateway data duty-budget utilization.}
+\end{figure*}
+\begin{figure*}[t]\centering
+\includegraphics[width=\textwidth]{/home/juanaznar/git/Anther/figures/plots/fleet_scaling_gateway_pressure.pdf}
+\caption{The same experiment with half the gateway downlink budget reserved for background traffic. Unfinished transfers are right-censored at 30 days.}
+\end{figure*}
+\clearpage
+\end{document}

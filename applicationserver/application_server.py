@@ -98,13 +98,8 @@ except ImportError:  # pragma: no cover
 
 # ── Config ────────────────────────────────────────────────────────────────────
 SERVER    = "localhost:8080"
-API_TOKEN = (
-    "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9"
-    ".eyJhdWQiOiJjaGlycHN0YWNrIiwiaXNzIjoiY2hpcnBzdGFjayIsInN1YiI6ImFiYmU0"
-    "OWQ4LTkwYmMtNDQwYi04YWIwLTcxOTQxNzg2MjEzOCIsInR5cCI6ImtleSJ9"
-    ".myWd6FV4I1lymPc6gxnJ1YkwsKynW5k0ujY1ySM2G0g"
-)
-DEV_EUI = "e21ca312cb69528a"
+API_TOKEN = ("API_TOKEN")
+DEV_EUI = "DEV_UI_ID"
 
 # ChirpStack ships with an internal Mosquitto broker by default — plain
 # localhost:1883, no auth, unless you've changed chirpstack.toml. Override

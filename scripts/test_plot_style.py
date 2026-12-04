@@ -51,6 +51,20 @@ class PaperLayoutTests(unittest.TestCase):
             self.assertAlmostEqual((previous_bottom - bounds.y1) * 72 / fig.dpi, LEGEND_GAP_PT)
             previous_bottom = bounds.y0
 
+    def test_two_by_two_is_single_column_and_wide_panels_are_short(self):
+        for rows, columns, layout, width in ((2, 2, "single", IEEE_COLUMN_WIDTH),
+                                             (1, 4, "double", IEEE_TEXT_WIDTH)):
+            fig, axes = plt.subplots(rows, columns)
+            for ax in axes.flat:
+                ax.plot([1, 2], [1, 2])
+                ax.set_xlabel("Fleet size, N")
+                ax.set_ylabel("Energy (J)")
+            with patch.object(fig, "savefig") as export:
+                save_figure(fig, "unused.pdf", layout=layout)
+            self.assertAlmostEqual(export.call_args.kwargs["bbox_inches"].width, width)
+            if rows == 1:
+                self.assertLess(export.call_args.kwargs["bbox_inches"].height, 1.65)
+
     def test_boxed_notes_do_not_cover_data_at_column_width(self):
         fig, ax = plt.subplots()
         ax.plot([0, 1], [0, 1], label="Measured energy")
